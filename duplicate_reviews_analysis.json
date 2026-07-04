@@ -1,0 +1,986 @@
+{
+  "total_with_diff_aspects": 1775,
+  "top_20": [
+    {
+      "review_text": "giày đi vừa in chuẩn kích cỡ nhưng lần này đóng gói bao bì hơi chê nha hộp cũng ",
+      "count": 6,
+      "aspects": [
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 1350,
+          "aspect": "Giá cả",
+          "sentiment": "neutral",
+          "date": "2025-11-11",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 1351,
+          "aspect": "Hình thức",
+          "sentiment": "negative",
+          "date": "2025-11-11",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 1352,
+          "aspect": "Vận chuyển",
+          "sentiment": "negative",
+          "date": "2025-11-11",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 4700,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-11-11",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 4701,
+          "aspect": "Hình thức",
+          "sentiment": "neutral",
+          "date": "2025-11-11",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 4702,
+          "aspect": "Vận chuyển",
+          "sentiment": "neutral",
+          "date": "2025-11-11",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "trắnv thường hàng đóng gói sơ sài không có chỉnh chu cửa hàng bỏ đôi giày dô bọc",
+      "count": 6,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Kích thước",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 3439,
+          "aspect": "Giá cả",
+          "sentiment": "negative",
+          "date": "2025-10-19",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3440,
+          "aspect": "Kích thước",
+          "sentiment": "negative",
+          "date": "2025-11-27",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3441,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2026-03-10",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 3442,
+          "aspect": "Chất lượng",
+          "sentiment": "negative",
+          "date": "2026-03-27",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 3443,
+          "aspect": "Hình thức",
+          "sentiment": "negative",
+          "date": "2025-10-10",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3444,
+          "aspect": "Vận chuyển",
+          "sentiment": "negative",
+          "date": "2026-01-03",
+          "product_line": "Hunter Street"
+        }
+      ]
+    },
+    {
+      "review_text": "giao hàng nhanh đóng gói kĩ cửa hàng phục vụ tốt săn được giá chỉ 239 không cho ",
+      "count": 6,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Kích thước",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 4389,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-09-09",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 4390,
+          "aspect": "Kích thước",
+          "sentiment": "positive",
+          "date": "2025-05-28",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 4391,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2024-11-28",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 4392,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-08-31",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 4393,
+          "aspect": "Hình thức",
+          "sentiment": "neutral",
+          "date": "2025-11-04",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 4394,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-10-08",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "tôi rất hài lòng với sản phẩm này chất lượng tốt thiết kế đẹp sử dụng dễ dàng sả",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 122,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-12-23",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 123,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2025-12-23",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 124,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-12-23",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 125,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-12-23",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 126,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-12-23",
+          "product_line": "Hunter X"
+        }
+      ]
+    },
+    {
+      "review_text": "giày đẹp giống hình đi vừa chân giày đi rất nhẹ chạy bộ phù hợp giao hàng nhanh ",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Hình thức",
+        "Kích thước",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 419,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2025-11-23",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 420,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-11-23",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 421,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-11-23",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 422,
+          "aspect": "Vận chuyển",
+          "sentiment": "negative",
+          "date": "2025-11-23",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 423,
+          "aspect": "Kích thước",
+          "sentiment": "positive",
+          "date": "2025-11-23",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "hàng đẹp chất lượng giá cả phải chăng cửa hàng tư vấn nhiệt tình đóng gói cẩn th",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 548,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-12-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 549,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2025-11-18",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 550,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2026-02-25",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 551,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2024-11-15",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 552,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2026-03-31",
+          "product_line": "Hunter Street"
+        }
+      ]
+    },
+    {
+      "review_text": "giày đẹp mua tặng nên chưa sử dụng mong là vừa vặn đóng hàng quá sơ xài luôn hộp",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Hình thức",
+        "Kích thước",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 664,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2026-03-15",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 665,
+          "aspect": "Chất lượng",
+          "sentiment": "negative",
+          "date": "2026-03-15",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 666,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2026-03-15",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 667,
+          "aspect": "Vận chuyển",
+          "sentiment": "negative",
+          "date": "2026-03-15",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 668,
+          "aspect": "Kích thước",
+          "sentiment": "neutral",
+          "date": "2026-03-15",
+          "product_line": "Hunter X"
+        }
+      ]
+    },
+    {
+      "review_text": "giày vẫn còn dính keo mình nghĩ bitis phải có qc kiểm tra kỹ lắm chứ giày dính k",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 690,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2026-02-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 691,
+          "aspect": "Hình thức",
+          "sentiment": "negative",
+          "date": "2026-02-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 692,
+          "aspect": "Chất lượng",
+          "sentiment": "negative",
+          "date": "2026-02-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 693,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2026-02-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 694,
+          "aspect": "Vận chuyển",
+          "sentiment": "neutral",
+          "date": "2026-02-07",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "sản phẩm nhận được đúng như mô tả đóng gói chắc chắn giao hàng nhanh hơn dự kiến",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 1046,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2026-03-15",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 1047,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2026-01-18",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 1048,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2024-10-25",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 1049,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-10-19",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 1050,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-10-26",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "cửa hàng giao hàng nhanhmang vào vừa luôn chuẩn sizegiày đẹp nhìn rất chất lượng",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Hình thức",
+        "Kích thước",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 1065,
+          "aspect": "Kích thước",
+          "sentiment": "positive",
+          "date": "2026-02-05",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 1066,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2026-02-09",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 1067,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-10-12",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 1068,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-11-07",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 1069,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-11-29",
+          "product_line": "Hunter Street"
+        }
+      ]
+    },
+    {
+      "review_text": "sản phẩm chất lượng thiết kế đẹp tiện dụng hiệu suất vượt trội đáp ứng tốt nhu c",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 1105,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-07-28",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 1106,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2025-07-28",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 1107,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-07-28",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 1108,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-07-28",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 1109,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-07-28",
+          "product_line": "Hunter Street"
+        }
+      ]
+    },
+    {
+      "review_text": "giày đẹp lắm mọi ng ơi giao hàng nhanh đóng gói cẩn thận giày đi rất êm nhân viê",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 1984,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-11-07",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 1985,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2025-11-07",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 1986,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-11-07",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 1987,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-11-07",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 1988,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-11-07",
+          "product_line": "Hunter X"
+        }
+      ]
+    },
+    {
+      "review_text": "cửa hàng chuẩn bị và giao hàng rất nhanh giày đẹp giá cả phải chăng độ êm vừa ph",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 2157,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-06-12",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 2158,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2025-06-11",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 2159,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-11-27",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 2160,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2026-02-02",
+          "product_line": "Hunter X"
+        },
+        {
+          "idx": 2161,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-05-22",
+          "product_line": "Hunter X"
+        }
+      ]
+    },
+    {
+      "review_text": "cửa hàng giao hàng rất nhanh giày bitis thì miễn chê vì êm và đẹp nhưng chê ở ch",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Hình thức",
+        "Kích thước",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 2849,
+          "aspect": "Kích thước",
+          "sentiment": "negative",
+          "date": "2025-10-03",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 2850,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2025-10-03",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 2851,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-10-03",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 2852,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-10-03",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 2853,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-10-03",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "giày đẹp sắc nét đi êm chân chất lượng giày 10 đ tuy nhiên mình có chút góp ý nh",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Hình thức",
+        "Khác",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 3063,
+          "aspect": "Khác",
+          "sentiment": "neutral",
+          "date": "2024-11-14",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3064,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2024-11-14",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3065,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2024-11-14",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3066,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2024-11-14",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3067,
+          "aspect": "Vận chuyển",
+          "sentiment": "negative",
+          "date": "2024-11-14",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "giày đẹp lắm mang rất êm chân giao nhanh mũi giày dính một vết dơ nhỏ cảm ơn cửa",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Hình thức",
+        "Khác",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 3099,
+          "aspect": "Khác",
+          "sentiment": "neutral",
+          "date": "2025-07-17",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3100,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2025-07-17",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3101,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-07-17",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3102,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-07-17",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3103,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2025-07-17",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "đây là lần đầu tiên mình oder bitis hunter bình thường mình hay ra store mua như",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Hình thức",
+        "Khác",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 3145,
+          "aspect": "Khác",
+          "sentiment": "neutral",
+          "date": "2025-05-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3146,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2025-05-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3147,
+          "aspect": "Chất lượng",
+          "sentiment": "neutral",
+          "date": "2025-05-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3148,
+          "aspect": "Hình thức",
+          "sentiment": "neutral",
+          "date": "2025-05-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3149,
+          "aspect": "Vận chuyển",
+          "sentiment": "negative",
+          "date": "2025-05-07",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "đánh giá thật lòng là chất lượng sản phẩm rất okay mình không chê được điểm gì v",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Khác",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 3258,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-03-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3259,
+          "aspect": "Khác",
+          "sentiment": "neutral",
+          "date": "2025-03-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3260,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2025-03-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3261,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-03-07",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3262,
+          "aspect": "Vận chuyển",
+          "sentiment": "negative",
+          "date": "2025-03-07",
+          "product_line": "Hunter Core"
+        }
+      ]
+    },
+    {
+      "review_text": "cửa hàng đóng gói hàng bên ngoài không kỹ lắm hàng hở túi ni lông mấy lỗ liền do",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Hình thức",
+        "Khác",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 3353,
+          "aspect": "Khác",
+          "sentiment": "neutral",
+          "date": "2026-02-14",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 3354,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "negative",
+          "date": "2025-01-07",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 3355,
+          "aspect": "Chất lượng",
+          "sentiment": "negative",
+          "date": "2025-10-13",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3356,
+          "aspect": "Hình thức",
+          "sentiment": "neutral",
+          "date": "2025-06-05",
+          "product_line": "Hunter Street"
+        },
+        {
+          "idx": 3357,
+          "aspect": "Vận chuyển",
+          "sentiment": "negative",
+          "date": "2026-01-10",
+          "product_line": "Hunter X"
+        }
+      ]
+    },
+    {
+      "review_text": "giày đẹp êm mới xỏ thử ưng rồi kiểu dáng basic dễ mang phối đồ với nhìu outfit k",
+      "count": 5,
+      "aspects": [
+        "Chất lượng",
+        "Dịch vụ cửa hàng",
+        "Giá cả",
+        "Hình thức",
+        "Vận chuyển"
+      ],
+      "items": [
+        {
+          "idx": 3733,
+          "aspect": "Giá cả",
+          "sentiment": "positive",
+          "date": "2025-09-27",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3734,
+          "aspect": "Dịch vụ cửa hàng",
+          "sentiment": "positive",
+          "date": "2025-10-14",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3735,
+          "aspect": "Chất lượng",
+          "sentiment": "positive",
+          "date": "2025-10-31",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3736,
+          "aspect": "Hình thức",
+          "sentiment": "positive",
+          "date": "2025-11-01",
+          "product_line": "Hunter Core"
+        },
+        {
+          "idx": 3737,
+          "aspect": "Vận chuyển",
+          "sentiment": "positive",
+          "date": "2026-01-06",
+          "product_line": "Hunter Core"
+        }
+      ]
+    }
+  ]
+}

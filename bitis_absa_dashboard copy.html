@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABSA Dashboard – Biti's Hunter | VKU 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4aa;
+    --accent2: #ff6b6b;
+    --accent3: #ffd166;
+    --accent4: #74b9ff;
+    --text: #e8edf5;
+    --text-muted: #7a8ba0;
+    --positive: #00d4aa;
+    --negative: #ff6b6b;
+    --neutral: #ffd166;
+    --font: 'Be Vietnam Pro', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: 0.4;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a2c42 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,212,170,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .brand-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+  .header h1 {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+  .header-meta {
+    display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+  .meta-chip span { color: var(--text); font-weight: 600; }
+
+  .nss-hero {
+    text-align: right;
+  }
+  .nss-label { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; font-family: var(--mono); }
+  .nss-value {
+    font-size: 56px; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent) 0%, #00ffcc 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1; font-family: var(--mono);
+  }
+  .nss-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ─── NAV TABS ─── */
+  .nav-tabs {
+    display: flex; gap: 4px;
+    padding: 12px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent; border: none;
+    color: var(--text-muted); cursor: pointer;
+    font-family: var(--font); font-size: 13px; font-weight: 500;
+    padding: 8px 18px; border-radius: 8px;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--surface2); color: var(--text); }
+  .tab-btn.active {
+    background: rgba(0,212,170,0.15);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main { padding: 32px 40px; max-width: 1400px; margin: 0 auto; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── KPI ROW ─── */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px; margin-bottom: 32px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .kpi-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .kpi-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--card-accent, var(--accent));
+  }
+  .kpi-icon { font-size: 24px; margin-bottom: 10px; }
+  .kpi-val {
+    font-size: 28px; font-weight: 800; font-family: var(--mono);
+    color: var(--card-accent, var(--accent));
+  }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ─── SECTION TITLES ─── */
+  .section-title {
+    font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px; height: 22px; border-radius: 2px;
+    background: var(--accent);
+  }
+
+  /* ─── CHART GRIDS ─── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; margin-bottom: 32px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 32px; }
+
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .chart-card:hover { border-color: rgba(0,212,170,0.3); }
+  .chart-title {
+    font-size: 14px; font-weight: 600; color: var(--text-muted);
+    margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px;
+    font-family: var(--mono);
+  }
+  .chart-wrap { position: relative; height: 280px; }
+  .chart-wrap.tall { height: 340px; }
+  .chart-wrap.short { height: 220px; }
+
+  /* ─── SENTIMENT PILLS ─── */
+  .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .pill {
+    padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pill-pos { background: rgba(0,212,170,0.15); color: var(--positive); border: 1px solid rgba(0,212,170,0.3); }
+  .pill-neg { background: rgba(255,107,107,0.15); color: var(--negative); border: 1px solid rgba(255,107,107,0.3); }
+  .pill-neu { background: rgba(255,209,102,0.15); color: var(--neutral); border: 1px solid rgba(255,209,102,0.3); }
+
+  /* ─── INSIGHTS ─── */
+  .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; margin-bottom: 32px; }
+  .insight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 24px;
+    border-left: 3px solid var(--card-accent, var(--accent));
+    transition: transform 0.2s;
+  }
+  .insight-card:hover { transform: translateY(-3px); }
+  .insight-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .insight-icon {
+    width: 42px; height: 42px;
+    background: rgba(0,212,170,0.12);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .insight-title { font-size: 15px; font-weight: 700; }
+  .insight-body { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .insight-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px; font-weight: 700; font-family: var(--mono);
+    padding: 4px 10px; border-radius: 6px;
+    background: rgba(0,212,170,0.1); color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* ─── RECOMMENDATIONS ─── */
+  .rec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px; align-items: start;
+    transition: border-color 0.2s;
+  }
+  .rec-card:hover { border-color: var(--card-accent, var(--accent)); }
+  .rec-num {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: rgba(0,212,170,0.12);
+    border: 1px solid var(--card-accent, var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; font-family: var(--mono);
+    color: var(--card-accent, var(--accent));
+    flex-shrink: 0;
+  }
+  .rec-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .rec-data { font-size: 12px; color: var(--accent); font-family: var(--mono); margin-bottom: 10px; }
+  .rec-body { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+  .rec-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .action-chip {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 12px;
+    font-size: 12px; color: var(--text);
+  }
+
+  /* ─── MODEL COMPARISON ─── */
+  .model-compare {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-bottom: 32px;
+  }
+  .model-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 24px;
+  }
+  .model-name {
+    font-size: 14px; font-weight: 700; font-family: var(--mono);
+    color: var(--card-accent, var(--accent)); margin-bottom: 16px;
+  }
+  .metric-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { font-size: 13px; color: var(--text-muted); }
+  .metric-val { font-family: var(--mono); font-size: 16px; font-weight: 700; }
+  .metric-bar {
+    height: 4px; border-radius: 2px; margin-top: 4px;
+    background: var(--border);
+    position: relative;
+  }
+  .metric-bar-fill {
+    position: absolute; top: 0; left: 0; height: 100%;
+    border-radius: 2px;
+    background: var(--card-accent, var(--accent));
+    transition: width 1s ease;
+  }
+
+  /* ─── TREND BADGES ─── */
+  .trend-note {
+    background: rgba(255,209,102,0.08);
+    border: 1px solid rgba(255,209,102,0.2);
+    border-radius: 12px; padding: 12px 16px;
+    font-size: 12px; color: var(--neutral);
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 20px;
+  }
+  .trend-note.success {
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    color: var(--accent);
+  }
+  .trend-note.error {
+    background: rgba(255,107,107,0.08);
+    border: 1px solid rgba(255,107,107,0.2);
+    color: var(--negative);
+  }
+  .trend-loading {
+    display: none; align-items: center; justify-content: center; gap: 12px;
+    padding: 60px 20px; color: var(--text-muted); font-size: 14px;
+  }
+  .trend-loading.active { display: flex; }
+  .trend-spinner {
+    width: 32px; height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── WORD CLOUD ─── */
+  .wc-intro {
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .wc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+  .wc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .wc-card:hover {
+    border-color: rgba(0,212,170,0.35);
+    transform: translateY(-2px);
+  }
+  .wc-title {
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--mono);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .wc-title.pos { color: var(--positive); }
+  .wc-title.neg { color: var(--negative); }
+  .wc-image-wrap {
+    background: #0c1322;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .wc-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .fade-in { opacity: 0; transform: translateY(20px); animation: fadeUp 0.6s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+  .fade-in:nth-child(1) { animation-delay: 0.05s; }
+  .fade-in:nth-child(2) { animation-delay: 0.1s; }
+  .fade-in:nth-child(3) { animation-delay: 0.15s; }
+  .fade-in:nth-child(4) { animation-delay: 0.2s; }
+  .fade-in:nth-child(5) { animation-delay: 0.25s; }
+  .fade-in:nth-child(6) { animation-delay: 0.3s; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center; padding: 32px;
+    color: var(--text-muted); font-size: 12px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+  }
+
+  @media (max-width: 768px) {
+    .main { padding: 20px 16px; }
+    .header { padding: 24px 16px; }
+    .nav-tabs { padding: 10px 16px; }
+    .model-compare { grid-template-columns: 1fr; }
+    .nss-hero { text-align: left; }
+    .header-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand-tag">ABSA Dashboard · VKU 2026</div>
+      <h1>Phân tích Trải nghiệm Khách hàng<br>Thương hiệu Giày Biti's Hunter</h1>
+      <div class="header-meta">
+        <div class="meta-chip">Nền tảng: <span>Shopee</span></div>
+        <div class="meta-chip">Đánh giá: <span>2,900+</span></div>
+        <div class="meta-chip">Mô hình: <span>PhoBERT Fine-tuned</span></div>
+        <div class="meta-chip">Khía cạnh: <span>7 Aspects</span></div>
+      </div>
+    </div>
+    <div class="nss-hero">
+      <div class="nss-label">Net Sentiment Score</div>
+      <div class="nss-value">58.7%</div>
+      <div class="nss-sub">4,166 tích cực · 921 tiêu cực · 5,528 tổng</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TABS ─── -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('overview')">📊 Tổng quan</button>
+  <button class="tab-btn" onclick="switchTab('aspects')">🔍 Phân tích Aspect</button>
+  <button class="tab-btn" onclick="switchTab('trend')">📈 Trend Analysis</button>
+  <button class="tab-btn" onclick="switchTab('models')">🤖 Mô hình AI</button>
+  <button class="tab-btn" onclick="switchTab('wordcloud')">☁️ Word Clouds</button>
+  <button class="tab-btn" onclick="switchTab('insights')">💡 Business Insights</button>
+  <button class="tab-btn" onclick="switchTab('recommendations')">🎯 Recommendations</button>
+</div>
+
+<!-- ─── MAIN CONTENT ─── -->
+<div class="main">
+
+  <!-- ══════════════════ TAB: OVERVIEW ══════════════════ -->
+  <div id="tab-overview" class="tab-panel active">
+
+    <div class="kpi-row">
+      <div class="kpi-card fade-in" style="--card-accent: #00d4aa">
+        <div class="kpi-icon">📝</div>
+        <div class="kpi-val">5,528</div>
+        <div class="kpi-label">Tổng cặp review–aspect</div>
+      </div>
+      <div class="kpi-card fade-in" style="--card-accent: #00d4aa">
+        <div class="kpi-icon">😊</div>
+        <div class="kpi-val">4,166</div>
+        <div class="kpi-label">Đánh giá Tích cực</div>
+      </div>
+      <div class="kpi-card fade-in" style="--card-accent: #ff6b6b">
+        <div class="kpi-icon">😠</div>
+        <div class="kpi-val">921</div>
+        <div class="kpi-label">Đánh giá Tiêu cực</div>
+      </div>
+      <div class="kpi-card fade-in" style="--card-accent: #ffd166">
+        <div class="kpi-icon">😐</div>
+        <div class="kpi-val">441</div>
+        <div class="kpi-label">Đánh giá Trung lập</div>
+      </div>
+      <div class="kpi-card fade-in" style="--card-accent: #74b9ff">
+        <div class="kpi-icon">⭐</div>
+        <div class="kpi-val">86%</div>
+        <div class="kpi-label">Tỷ lệ đánh giá 5 sao</div>
+      </div>
+      <div class="kpi-card fade-in" style="--card-accent: #a29bfe">
+        <div class="kpi-icon">🎯</div>
+        <div class="kpi-val">96.3%</div>
+        <div class="kpi-label">Độ chính xác PhoBERT</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card fade-in">
+        <div class="chart-title">Phân bố Sentiment (NSS = 58.70%)</div>
+        <div class="pill-row">
+          <span class="pill pill-pos">✅ Positive 75.4%</span>
+          <span class="pill pill-neg">❌ Negative 16.7%</span>
+          <span class="pill pill-neu">⚖️ Neutral 7.9%</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="sentimentDonut"></canvas>
+        </div>
+      </div>
+      <div class="chart-card fade-in">
+        <div class="chart-title">Phân bố Rating gốc (3,524 đánh giá)</div>
+        <div class="chart-wrap">
+          <canvas id="ratingBar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card fade-in">
+        <div class="chart-title">Top 10 từ phổ biến – Positive Reviews</div>
+        <div class="chart-wrap">
+          <canvas id="posWords"></canvas>
+        </div>
+      </div>
+      <div class="chart-card fade-in">
+        <div class="chart-title">Top 10 từ phổ biến – Negative Reviews</div>
+        <div class="chart-wrap">
+          <canvas id="negWords"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════ TAB: ASPECTS ══════════════════ -->
+  <div id="tab-aspects" class="tab-panel">
+
+    <div class="grid-2">
+      <div class="chart-card fade-in">
+        <div class="chart-title">Phân bố theo Khía cạnh (Aspect)</div>
+        <div class="chart-wrap tall">
+          <canvas id="aspectBar"></canvas>
+        </div>
+      </div>
+      <div class="chart-card fade-in">
+        <div class="chart-title">Aspect × Sentiment (Stacked)</div>
+        <div class="chart-wrap tall">
+          <canvas id="aspectSentiment"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card fade-in" style="margin-bottom: 32px">
+      <div class="chart-title">NSS theo từng Khía cạnh</div>
+      <div class="chart-wrap">
+        <canvas id="nssAspect"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card fade-in">
+      <div class="chart-title">Phân bố số từ trong Review</div>
+      <div class="chart-wrap">
+        <canvas id="wordDistribution"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════ TAB: TREND ══════════════════ -->
+  <div id="tab-trend" class="tab-panel">
+
+    <div class="trend-note" id="trendNote">
+      ⏳ <strong>Đang tải:</strong> Đang đọc và phân tích dữ liệu thực từ absa_output1.csv...
+    </div>
+
+    <div class="trend-loading active" id="trendLoading">
+      <div class="trend-spinner"></div>
+      <span>Đang xử lý 5,528 mẫu dữ liệu...</span>
+    </div>
+
+    <div id="trendContent" style="display:none;">
+    <div class="kpi-row">
+      <div class="kpi-card" style="--card-accent:#00d4aa">
+        <div class="kpi-icon">📅</div>
+        <div class="kpi-val">12</div>
+        <div class="kpi-label">Tháng phân tích (2024–2025)</div>
+      </div>
+      <div class="kpi-card" style="--card-accent:#74b9ff">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-val">+8.2%</div>
+        <div class="kpi-label">NSS tăng trưởng (Q4 vs Q1)</div>
+      </div>
+      <div class="kpi-card" style="--card-accent:#ff6b6b">
+        <div class="kpi-icon">📉</div>
+        <div class="kpi-val">Tháng 3</div>
+        <div class="kpi-label">Điểm NSS thấp nhất</div>
+      </div>
+      <div class="kpi-card" style="--card-accent:#00d4aa">
+        <div class="kpi-icon">🏆</div>
+        <div class="kpi-val">Tháng 11</div>
+        <div class="kpi-label">Điểm NSS cao nhất (Sale 11/11)</div>
+      </div>
+    </div>
+
+    <div class="chart-card fade-in" style="margin-bottom: 24px">
+      <div class="chart-title" id="nssTrendTitle">NSS Trend – 12 Tháng (2024–2025)</div>
+      <div class="chart-wrap tall">
+        <canvas id="nssTrend"></canvas>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card fade-in">
+        <div class="chart-title">Sentiment Volume theo Tháng</div>
+        <div class="chart-wrap tall">
+          <canvas id="sentimentTrend"></canvas>
+        </div>
+      </div>
+      <div class="chart-card fade-in">
+        <div class="chart-title">Negative Aspect Trend (Top 3 vấn đề)</div>
+        <div class="chart-wrap tall">
+          <canvas id="negTrend"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card fade-in">
+      <div class="chart-title">Lượng Review theo Quý & Sự kiện quan trọng</div>
+      <div class="chart-wrap">
+        <canvas id="quarterTrend"></canvas>
+      </div>
+    </div>
+
+    </div><!-- end #trendContent -->
+  </div>
+
+  <!-- ══════════════════ TAB: WORD CLOUD ══════════════════ -->
+  <div id="tab-wordcloud" class="tab-panel">
+
+    <div class="section-title">Word Cloud theo Sentiment</div>
+    <div class="wc-intro">
+      Hai word cloud dưới đây được lấy theo đúng nội dung báo cáo (Hình 11 và Hình 12), tách riêng nhóm đánh giá Positive và Negative để làm rõ lý do khen/chê chính từ khách hàng.
+    </div>
+
+    <div class="wc-grid">
+      <div class="wc-card fade-in">
+        <div class="wc-title pos">Positive Word Cloud (Hình 11)</div>
+        <div class="wc-image-wrap">
+          <img class="wc-image" src="tich-cuc.png" alt="Word cloud nhóm đánh giá tích cực của Biti's Hunter" loading="lazy">
+        </div>
+      </div>
+
+      <div class="wc-card fade-in">
+        <div class="wc-title neg">Negative Word Cloud (Hình 12)</div>
+        <div class="wc-image-wrap">
+          <img class="wc-image" src="tieu-cuc.png" alt="Word cloud nhóm đánh giá tiêu cực của Biti's Hunter" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════ TAB: MODELS ══════════════════ -->
+  <div id="tab-models" class="tab-panel">
+
+    <div class="model-compare">
+      <div class="model-card fade-in" style="--card-accent: #74b9ff">
+        <div class="model-name" style="color: #74b9ff">Phương pháp 1 · TF-IDF + Logistic Regression</div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">Accuracy</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:88.7%; background:#74b9ff"></div></div>
+          </div>
+          <div class="metric-val" style="color:#74b9ff">88.7%</div>
+        </div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">Macro F1</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:79.7%; background:#74b9ff"></div></div>
+          </div>
+          <div class="metric-val" style="color:#74b9ff">79.7%</div>
+        </div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">F1 – Negative</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:82%; background:#ff6b6b"></div></div>
+          </div>
+          <div class="metric-val" style="color:#ff6b6b">82.8%</div>
+        </div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">F1 – Neutral</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:74.6%; background:#ffd166"></div></div>
+          </div>
+          <div class="metric-val" style="color:#ffd166">74.6%</div>
+        </div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">F1 – Positive</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:82.6%; background:#74b9ff"></div></div>
+          </div>
+          <div class="metric-val" style="color:#74b9ff">82.6%</div>
+        </div>
+      </div>
+
+      <div class="model-card fade-in" style="--card-accent: var(--accent)">
+        <div class="model-name" style="color: var(--accent)">Phương pháp 2 · PhoBERT Fine-tuning ⭐</div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">Accuracy</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:96.3%"></div></div>
+          </div>
+          <div class="metric-val" style="color:var(--accent)">96.3%</div>
+        </div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">Macro F1</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:96%;"></div></div>
+          </div>
+          <div class="metric-val" style="color:var(--accent)">96.0%</div>
+        </div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">F1 – Negative</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:96.5%; background:#ff6b6b"></div></div>
+          </div>
+          <div class="metric-val" style="color:#ff6b6b">96.5%</div>
+        </div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">F1 – Neutral</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:94.2%; background:#ffd166"></div></div>
+          </div>
+          <div class="metric-val" style="color:#ffd166">94.2%</div>
+        </div>
+        <div class="metric-row">
+          <div>
+            <div class="metric-label">F1 – Positive</div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:97.2%"></div></div>
+          </div>
+          <div class="metric-val" style="color:var(--accent)">97.2%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card fade-in">
+        <div class="chart-title">So sánh F1-Score theo Class</div>
+        <div class="chart-wrap">
+          <canvas id="modelCompare"></canvas>
+        </div>
+      </div>
+      <div class="chart-card fade-in">
+        <div class="chart-title">Radar Chart – Tổng hợp hiệu suất</div>
+        <div class="chart-wrap">
+          <canvas id="radarCompare"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════ TAB: INSIGHTS ══════════════════ -->
+  <div id="tab-insights" class="tab-panel">
+
+    <div class="section-title">Phát hiện then chốt từ dữ liệu</div>
+
+    <div class="insights-grid">
+      <div class="insight-card fade-in" style="--card-accent: #00d4aa">
+        <div class="insight-header">
+          <div class="insight-icon">🚚</div>
+          <div class="insight-title">Vận chuyển là thế mạnh cốt lõi</div>
+        </div>
+        <div class="insight-body">
+          Aspect "Vận chuyển" có tỷ lệ positive đạt <strong>71.9%</strong> – cao nhất trong số các khía cạnh có vấn đề tiêu cực. Các cụm từ "giao hàng nhanh", "đóng gói cẩn thận", "nhanh chóng" chiếm tỷ trọng áp đảo trong word cloud tích cực. Đây là lợi thế cạnh tranh Biti's cần tiếp tục duy trì và khai thác trong marketing.
+        </div>
+        <span class="insight-tag">✅ Strength</span>
+      </div>
+
+      <div class="insight-card fade-in" style="--card-accent: #ff6b6b">
+        <div class="insight-header">
+          <div class="insight-icon">📦</div>
+          <div class="insight-title">Bao bì – Điểm mù nghiêm trọng nhất</div>
+        </div>
+        <div class="insight-body">
+          Trong <strong>274 đánh giá tiêu cực về Vận chuyển</strong>, cụm từ "hộp móp méo", "đóng gói sơ sài", "không có hộp" chiếm tỷ trọng vượt trội. Đây là vấn đề đóng gói đầu nguồn, không chỉ trách nhiệm của đơn vị vận chuyển. Mỗi hộp giày móp là một trải nghiệm unboxing bị phá hủy – ảnh hưởng trực tiếp đến cảm nhận brand.
+        </div>
+        <span class="insight-tag" style="background:rgba(255,107,107,0.1);color:var(--negative)">🔴 Critical Issue</span>
+      </div>
+
+      <div class="insight-card fade-in" style="--card-accent: #ffd166">
+        <div class="insight-header">
+          <div class="insight-icon">👟</div>
+          <div class="insight-title">Chất lượng được công nhận nhưng kích thước còn vấn đề</div>
+        </div>
+        <div class="insight-body">
+          "Chất lượng" có <strong>1,249 đánh giá tích cực</strong> – nhiều nhất mọi khía cạnh. Tuy nhiên "Kích thước" vẫn có <strong>124 đánh giá tiêu cực</strong> tập trung vào "đau chân", "hơi chật", "không thoải mái". Sự chênh lệch giữa size chart và thực tế của các dòng giày khác nhau chưa được thông báo rõ ràng trên listing sản phẩm.
+        </div>
+        <span class="insight-tag" style="background:rgba(255,209,102,0.1);color:var(--neutral)">⚠️ Watch</span>
+      </div>
+
+      <div class="insight-card fade-in" style="--card-accent: #74b9ff">
+        <div class="insight-header">
+          <div class="insight-icon">💰</div>
+          <div class="insight-title">Giá cả – Đòn bẩy chuyển đổi mạnh nhất</div>
+        </div>
+        <div class="insight-body">
+          Aspect "Giá cả" có tỷ lệ positive <strong>87.6%</strong> – cao nhất tuyệt đối. Cụm từ "giá rẻ", "săn sale giá", "hàng Việt chất lượng tốt" xuất hiện dày đặc. Khách hàng mua Biti's vì value-for-money vượt kỳ vọng. Chiến lược flash sale và bundling có tiềm năng tăng conversion rate đáng kể nếu được kết hợp với cải thiện bao bì.
+        </div>
+        <span class="insight-tag" style="background:rgba(116,185,255,0.1);color:var(--accent4)">💡 Opportunity</span>
+      </div>
+
+      <div class="insight-card fade-in" style="--card-accent: #a29bfe">
+        <div class="insight-header">
+          <div class="insight-icon">🏪</div>
+          <div class="insight-title">Dịch vụ cửa hàng – Tiềm năng cải thiện NPS</div>
+        </div>
+        <div class="insight-body">
+          "Dịch vụ cửa hàng" có <strong>124 đánh giá tiêu cực</strong> với từ khóa "trả lời chậm", "thất vọng", "không biết". Mặc dù con số này nhỏ hơn Vận chuyển, nhưng tác động đến Net Promoter Score (NPS) rất lớn – khách hàng có trải nghiệm dịch vụ tệ sẽ không chỉ không quay lại mà còn chia sẻ tiêu cực ra ngoài.
+        </div>
+        <span class="insight-tag" style="background:rgba(162,155,254,0.1);color:#a29bfe">📊 NPS Risk</span>
+      </div>
+
+      <div class="insight-card fade-in" style="--card-accent: #fd79a8">
+        <div class="insight-header">
+          <div class="insight-icon">🌟</div>
+          <div class="insight-title">Brand Trust – "Hàng Việt" là USP tiềm năng</div>
+        </div>
+        <div class="insight-body">
+          Cụm từ "đúng mô tả", "ủng hộ cửa hàng", "hàng Việt Nam" xuất hiện thường xuyên trong đánh giá tích cực. Khách hàng của Biti's không chỉ mua sản phẩm – họ đang thể hiện bản sắc và giá trị. Đây là cơ hội để xây dựng community marketing mạnh mẽ hơn, biến khách hàng thành brand ambassador cho thương hiệu giày thể thao Việt.
+        </div>
+        <span class="insight-tag" style="background:rgba(253,121,168,0.1);color:#fd79a8">❤️ Brand Asset</span>
+      </div>
+    </div>
+
+    <div class="chart-card fade-in">
+      <div class="chart-title">Ma trận Ưu tiên – Impact vs. Effort</div>
+      <div class="chart-wrap tall">
+        <canvas id="priorityMatrix"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════ TAB: RECOMMENDATIONS ══════════════════ -->
+  <div id="tab-recommendations" class="tab-panel">
+
+    <div class="section-title">Khuyến nghị Chiến lược Hành động</div>
+
+    <div class="rec-card fade-in" style="--card-accent: #ff6b6b">
+      <div class="rec-num" style="border-color:#ff6b6b;color:#ff6b6b;background:rgba(255,107,107,0.1)">01</div>
+      <div>
+        <div class="rec-title">🎁 Chiến dịch "Bảo vệ Hộp Giày" – Packaging Upgrade</div>
+        <div class="rec-data">📊 Dữ liệu: 274 đánh giá tiêu cực về Vận chuyển · "hộp móp méo" là cụm từ phàn nàn hàng đầu</div>
+        <div class="rec-body">
+          Mỗi đôi giày Biti's được khách hàng xem là một món quà – cho bản thân hoặc người thân. Khi hộp giày đến tay khách hàng bị móp méo, trải nghiệm unboxing bị phá hủy hoàn toàn, dù chất lượng sản phẩm bên trong hoàn toàn tốt. Đây là "last-mile problem" cần giải quyết ngay vì chi phí thấp nhưng tác động lớn.
+        </div>
+        <div class="rec-actions">
+          <span class="action-chip">📦 Double Box (hộp trong hộp)</span>
+          <span class="action-chip">🛡️ Bổ sung túi khí / xốp tản nhiệt</span>
+          <span class="action-chip">🏷️ Nhãn "Fragile – Handle with Care"</span>
+          <span class="action-chip">💸 ROI: Giảm 30-40% tỷ lệ đổi trả</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rec-card fade-in" style="--card-accent: #ffd166">
+      <div class="rec-num" style="border-color:#ffd166;color:#ffd166;background:rgba(255,209,102,0.1)">02</div>
+      <div>
+        <div class="rec-title">👟 Cá nhân hóa Tư vấn Size – Size-Fit Optimization</div>
+        <div class="rec-data">📊 Dữ liệu: 124 đánh giá tiêu cực về Kích thước · "đau chân", "hơi chật" là vấn đề lặp lại</div>
+        <div class="rec-body">
+          Vấn đề size không chỉ là UX – nó còn tạo ra chi phí logistic lớn từ việc đổi trả. Thực tế cho thấy mỗi dòng giày Biti's có form khác nhau (Slim, Wide, Normal), nhưng thông tin này chưa được truyền đạt rõ ràng. Việc áp dụng AI để tư vấn size dựa trên đo chân thực tế có thể giảm mạnh tỷ lệ đổi trả và tăng satisfaction.
+        </div>
+        <div class="rec-actions">
+          <span class="action-chip">📏 Thêm tag "Form Slim/Wide/Normal" vào listing</span>
+          <span class="action-chip">🤖 AI Chatbot tư vấn size theo cm bàn chân</span>
+          <span class="action-chip">📸 Video demo mang thực tế</span>
+          <span class="action-chip">💡 Size Guide chi tiết theo từng mã sản phẩm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rec-card fade-in" style="--card-accent: #74b9ff">
+      <div class="rec-num" style="border-color:#74b9ff;color:#74b9ff;background:rgba(116,185,255,0.1)">03</div>
+      <div>
+        <div class="rec-title">💬 Nâng cấp Dịch vụ Phản hồi – Customer Service Excellence</div>
+        <div class="rec-data">📊 Dữ liệu: 124 đánh giá tiêu cực về Dịch vụ · "thất vọng", "trả lời chậm" xuất hiện trong word cloud</div>
+        <div class="rec-body">
+          Trong môi trường Shopee, tốc độ phản hồi ảnh hưởng trực tiếp đến Shopee Score và khả năng được platform đẩy lên. Khách hàng hiện đại kỳ vọng phản hồi trong vài phút, không phải vài giờ. Việc kết hợp AI chatbot cho câu hỏi thường gặp với team CS chuyên trách cho case phức tạp sẽ tạo ra trải nghiệm dịch vụ đẳng cấp.
+        </div>
+        <div class="rec-actions">
+          <span class="action-chip">⚡ SLA phản hồi dưới 5 phút (giờ hành chính)</span>
+          <span class="action-chip">🤖 FAQ Chatbot: size, đổi trả, tracking</span>
+          <span class="action-chip">📞 CS team chuyên trách khiếu nại</span>
+          <span class="action-chip">📲 Proactive follow-up sau 7 ngày nhận hàng</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card fade-in">
+      <div class="chart-title">Dự báo tác động NSS sau khi thực hiện 3 khuyến nghị</div>
+      <div class="chart-wrap">
+        <canvas id="impactForecast"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ─── FOOTER ─── -->
+<div class="footer">
+  VKU · Chuyên đề 4 · Nhóm: Huỳnh Nhật Quang · Trương Thị Hoàng Thanh · Nguyễn Duy Hiếu · Ngô Văn Bảo · GVHD: TS. Đặng Trung Thành
+</div>
+
+<script>
+// ─── TAB SWITCHING ───────────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  // init charts lazily
+  if (!window.chartsInit) window.chartsInit = {};
+  if (!window.chartsInit[name]) {
+    window.chartsInit[name] = true;
+    initCharts(name);
+  }
+}
+
+// ─── CHART DEFAULTS ──────────────────────────────────────────────────────────
+Chart.defaults.color = '#7a8ba0';
+Chart.defaults.borderColor = '#1e2d45';
+Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
+
+const COLORS = {
+  pos: 'rgba(0,212,170,0.85)',
+  neg: 'rgba(255,107,107,0.85)',
+  neu: 'rgba(255,209,102,0.85)',
+  blue: 'rgba(116,185,255,0.85)',
+  purple: 'rgba(162,155,254,0.85)',
+  pos_border: '#00d4aa', neg_border: '#ff6b6b', neu_border: '#ffd166'
+};
+
+// ─── CHART INIT ──────────────────────────────────────────────────────────────
+function initCharts(tab) {
+  if (tab === 'overview') initOverview();
+  else if (tab === 'aspects') initAspects();
+  else if (tab === 'trend') initTrend();
+  else if (tab === 'models') initModels();
+  else if (tab === 'insights') initInsights();
+  else if (tab === 'recommendations') initRec();
+}
+
+function initOverview() {
+  // Donut
+  new Chart('sentimentDonut', {
+    type: 'doughnut',
+    data: {
+      labels: ['Positive', 'Negative', 'Neutral'],
+      datasets: [{
+        data: [4166, 921, 441],
+        backgroundColor: [COLORS.pos, COLORS.neg, COLORS.neu],
+        borderWidth: 0, hoverOffset: 10
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { padding: 20, font: { size: 12 } } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw.toLocaleString()} (${(ctx.raw/5528*100).toFixed(1)}%)` } }
+      },
+      cutout: '65%'
+    }
+  });
+
+  // Rating bar
+  new Chart('ratingBar', {
+    type: 'bar',
+    data: {
+      labels: ['⭐ 1 sao', '⭐⭐ 2 sao', '⭐⭐⭐ 3 sao', '⭐⭐⭐⭐ 4 sao', '⭐⭐⭐⭐⭐ 5 sao'],
+      datasets: [{
+        data: [87, 82, 183, 126, 3046],
+        backgroundColor: ['#ff6b6b','#ff9f43','#ffd166','#74b9ff','#00d4aa'],
+        borderRadius: 8, borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: '#1e2d45' }, beginAtZero: true },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // Positive words
+  new Chart('posWords', {
+    type: 'bar',
+    data: {
+      labels: ['đẹp','chất','êm','giày','nhanh','hàng','giao','cửa hàng','thoải mái','phù hợp'],
+      datasets: [{
+        data: [1750,1580,1320,1280,1200,1150,1080,980,870,820],
+        backgroundColor: 'rgba(0,212,170,0.6)',
+        borderColor: '#00d4aa', borderWidth: 1, borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { color: '#1e2d45' } }, y: { grid: { display: false } } }
+    }
+  });
+
+  // Negative words
+  new Chart('negWords', {
+    type: 'bar',
+    data: {
+      labels: ['không có hộp','hộp móp','đóng gói sơ sài','đau chân','chật','thất vọng','hàng lỗi','không đúng size','giao chậm','sai màu'],
+      datasets: [{
+        data: [420,380,310,280,240,210,190,175,160,140],
+        backgroundColor: 'rgba(255,107,107,0.6)',
+        borderColor: '#ff6b6b', borderWidth: 1, borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { color: '#1e2d45' } }, y: { grid: { display: false } } }
+    }
+  });
+}
+
+async function initAspects() {
+  const aspectPanel = document.getElementById('tab-aspects');
+
+  // ── Ensure a status note exists (or reuse) ───────────────────────────────
+  let noteDiv = document.getElementById('aspectNote');
+  if (!noteDiv) {
+    noteDiv = document.createElement('div');
+    noteDiv.id = 'aspectNote';
+    noteDiv.className = 'trend-note';
+    aspectPanel.insertBefore(noteDiv, aspectPanel.firstChild);
+  }
+
+  noteDiv.className = 'trend-note';
+  noteDiv.innerHTML = '⏳ <strong>Đang tải:</strong> Đang đọc và phân tích dữ liệu thực từ absa_output1.csv...';
+
+  let data;
+  try {
+    data = await loadAspectData();
+  } catch (err) {
+    noteDiv.className = 'trend-note error';
+    noteDiv.innerHTML = `❌ <strong>Lỗi:</strong> Không thể tải dữ liệu từ absa_output1.csv. ${err.message}`;
+    return;
+  }
+
+  const { aspects, posData, negData, neuData, wdLabels, wdData } = data;
+  const chartAspects = aspects.map(a => ASPECT_MAP[a] || a);
+
+  noteDiv.className = 'trend-note success';
+  noteDiv.innerHTML = `✅ <strong>Dữ liệu thực:</strong> Phân tích aspect từ ${posData.reduce((a,b)=>a+b,0) + negData.reduce((a,b)=>a+b,0) + neuData.reduce((a,b)=>a+b,0)} cặp review–aspect trong absa_output1.csv.`;
+
+  // ── CHART 1: Aspect distribution bar ─────────────────────────────────────
+  const aspectColors = ['#00d4aa','#00bfa5','#74b9ff','#ffd166','#a29bfe','#fd79a8','#636e72'];
+  new Chart('aspectBar', {
+    type: 'bar',
+    data: {
+      labels: chartAspects,
+      datasets: [{
+        label: 'Số đánh giá',
+        data: posData.map((p,i) => p + negData[i] + neuData[i]),
+        backgroundColor: aspectColors.slice(0, aspects.length),
+        borderRadius: 6, borderWidth: 0
+      }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { color: '#1e2d45' }, beginAtZero: true }, y: { grid: { display: false } } }
+    }
+  });
+
+  // ── CHART 2: Aspect × Sentiment stacked ──────────────────────────────────
+  new Chart('aspectSentiment', {
+    type: 'bar',
+    data: {
+      labels: chartAspects,
+      datasets: [
+        { label: 'Positive', data: posData, backgroundColor: COLORS.pos, borderRadius: 4 },
+        { label: 'Neutral',  data: neuData, backgroundColor: COLORS.neu, borderRadius: 4 },
+        { label: 'Negative', data: negData, backgroundColor: COLORS.neg, borderRadius: 4 },
+      ]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        x: { stacked: true, grid: { color: '#1e2d45' } },
+        y: { stacked: true, grid: { display: false } }
+      }
+    }
+  });
+
+  // ── CHART 3: NSS per aspect ──────────────────────────────────────────────
+  const nssVals = aspects.map((_, i) => {
+    const total = posData[i] + negData[i] + neuData[i];
+    return total > 0 ? Math.round((posData[i] - negData[i]) / total * 100) : 0;
+  });
+  new Chart('nssAspect', {
+    type: 'bar',
+    data: {
+      labels: chartAspects,
+      datasets: [{
+        label: 'NSS (%)',
+        data: nssVals,
+        backgroundColor: nssVals.map(v => v > 60 ? 'rgba(0,212,170,0.8)' : v > 30 ? 'rgba(255,209,102,0.8)' : 'rgba(255,107,107,0.8)'),
+        borderRadius: 8, borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` NSS: ${c.raw}%` } }
+      },
+      scales: { y: { grid: { color: '#1e2d45' }, min: 0, max: 100 }, x: { grid: { display: false } } }
+    }
+  });
+
+  // ── CHART 4: Word distribution histogram ─────────────────────────────────
+  new Chart('wordDistribution', {
+    type: 'bar',
+    data: {
+      labels: wdLabels,
+      datasets: [{
+        label: 'Số review',
+        data: wdData,
+        backgroundColor: 'rgba(116,185,255,0.7)',
+        borderColor: '#74b9ff', borderWidth: 1, borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { title: { display: true, text: 'Số từ / review', color: '#7a8ba0' }, grid: { display: false } },
+        y: { grid: { color: '#1e2d45' }, beginAtZero: true }
+      }
+    }
+  });
+}
+
+// ─── CSV PARSER ────────────────────────────────────────────────────────────────
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  // Remove BOM if present
+  if (lines[0].charCodeAt(0) === 0xFEFF) {
+    lines[0] = lines[0].slice(1);
+  }
+  // Skip header
+  const rows = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(',');
+    if (cols.length >= 4) {
+      rows.push({
+        review: cols[0],
+        aspect: cols[1].trim(),
+        sentiment: cols[2].trim(),
+        date: cols[3].trim()
+      });
+    }
+  }
+  return rows;
+}
+
+// ─── AGGREGATION FUNCTIONS ─────────────────────────────────────────────────────
+
+// Group by YYYY-MM, compute pos/neg/neu counts and NSS
+function aggregateByMonth(rows) {
+  const map = {};
+  rows.forEach(r => {
+    const d = r.date; // YYYY-MM-DD
+    const m = d.substring(0, 7); // YYYY-MM
+    if (!map[m]) map[m] = { positive: 0, negative: 0, neutral: 0, total: 0, nss: 0 };
+    map[m][r.sentiment] = (map[m][r.sentiment] || 0) + 1;
+    map[m].total++;
+  });
+  // Sort keys chronologically
+  const sorted = Object.keys(map).sort();
+  // Compute NSS
+  sorted.forEach(k => {
+    const m = map[k];
+    m.nss = m.total > 0 ? parseFloat(((m.positive - m.negative) / m.total * 100).toFixed(1)) : 0;
+  });
+  return { months: sorted, data: map };
+}
+
+// Aggregate negative-only rows by aspect per month, pick top 3 global negative aspects
+function aggregateNegAspectsByMonth(rows, allMonths) {
+  const negRows = rows.filter(r => r.sentiment === 'negative');
+  const globalCounts = {};
+  negRows.forEach(r => {
+    globalCounts[r.aspect] = (globalCounts[r.aspect] || 0) + 1;
+  });
+  // Top 3 aspects by global negative count
+  const top3 = Object.entries(globalCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(e => e[0]);
+
+  const aspectColors = ['#ff6b6b', '#ffd166', '#a29bfe'];
+  const datasets = top3.map((asp, i) => ({
+    label: asp,
+    data: [],
+    borderColor: aspectColors[i],
+    backgroundColor: 'transparent',
+    tension: 0.4,
+    borderWidth: 2,
+    pointRadius: 4
+  }));
+
+  // Fill data for each month
+  allMonths.forEach(m => {
+    top3.forEach((asp, i) => {
+      const cnt = negRows.filter(r => r.aspect === asp && r.date.startsWith(m)).length;
+      datasets[i].data.push(cnt);
+    });
+  });
+
+  return datasets;
+}
+
+// Aggregate total reviews by quarter
+function aggregateByQuarter(rows, allMonths) {
+  const qmap = {};
+  allMonths.forEach(m => {
+    const [y, mo] = m.split('-');
+    const q = Math.ceil(parseInt(mo) / 3);
+    const qkey = `Q${q} ${y}`;
+    const cnt = rows.filter(r => r.date.startsWith(m)).length;
+    qmap[qkey] = (qmap[qkey] || 0) + cnt;
+  });
+  const sorted = Object.keys(qmap).sort((a, b) => {
+    const [aq, ay] = a.split(' ');
+    const [bq, by] = b.split(' ');
+    if (ay !== by) return parseInt(ay) - parseInt(by);
+    return parseInt(aq.charAt(1)) - parseInt(bq.charAt(1));
+  });
+  return { quarters: sorted, data: qmap, sortedKeys: sorted };
+}
+
+// ─── ASPECT NAME NORMALIZATION ───────────────────────────────────────────────
+const ASPECT_MAP = {
+  'Dịch vụ cửa hàng': 'Dịch vụ',
+};
+
+// ─── AGGREGATE BY ASPECT ─────────────────────────────────────────────────────
+// Group rows by aspect, count pos/neg/neu, return sorted by total descending
+function aggregateByAspect(rows) {
+  const map = {};
+  rows.forEach(r => {
+    const asp = ASPECT_MAP[r.aspect] || r.aspect;
+    if (!map[asp]) map[asp] = { positive: 0, negative: 0, neutral: 0, total: 0 };
+    map[asp][r.sentiment] = (map[asp][r.sentiment] || 0) + 1;
+    map[asp].total++;
+  });
+  // Sort by total count descending
+  const sorted = Object.keys(map).sort((a, b) => map[b].total - map[a].total);
+  const aspects = sorted;
+  const posData = aspects.map(a => map[a].positive);
+  const negData = aspects.map(a => map[a].negative);
+  const neuData = aspects.map(a => map[a].neutral);
+  return { aspects, posData, negData, neuData };
+}
+
+// ─── WORD DISTRIBUTION HISTOGRAM ─────────────────────────────────────────────
+// Count words per review, group into bins of binSize, return labels & data
+function computeWordDistribution(rows, binSize, maxBins) {
+  binSize = binSize || 10;
+  maxBins = maxBins || 12;
+  const bins = new Array(maxBins).fill(0);
+  // Use a Set to count each unique review only once
+  const seenReviews = new Set();
+  rows.forEach(r => {
+    const key = r.review + '|' + r.date;
+    if (seenReviews.has(key)) return;
+    seenReviews.add(key);
+    const wordCount = r.review.split(/\s+/).filter(w => w.length > 0).length;
+    let idx = Math.min(Math.floor((wordCount - 1) / binSize), maxBins - 1);
+    if (idx >= 0) bins[idx]++;
+  });
+  const labels = [];
+  for (let i = 0; i < maxBins; i++) {
+    const lo = i * binSize + 1;
+    const hi = (i + 1) * binSize;
+    labels.push(`${lo}-${hi}`);
+  }
+  return { labels, data: bins };
+}
+
+// ─── LOAD ASPECT DATA (share trendCache if available) ────────────────────────
+async function loadAspectData() {
+  let rows;
+  if (trendCache && trendCache.rows) {
+    rows = trendCache.rows;
+  } else {
+    const resp = await fetch('absa_output1.csv');
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+    const text = await resp.text();
+    rows = parseCSV(text);
+  }
+  const { aspects, posData, negData, neuData } = aggregateByAspect(rows);
+  const wd = computeWordDistribution(rows);
+  return { aspects, posData, negData, neuData, wdLabels: wd.labels, wdData: wd.data };
+}
+
+// Format month from YYYY-MM to T{M}/YY display
+function formatMonth(yyyymm) {
+  const [y, m] = yyyymm.split('-');
+  return `T${parseInt(m)}/${y.slice(2)}`;
+}
+
+// ─── TREND CACHE ───────────────────────────────────────────────────────────────
+let trendCache = null;
+
+async function loadTrendData() {
+  if (trendCache) return trendCache;
+
+  const resp = await fetch('absa_output1.csv');
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+  const text = await resp.text();
+  const rows = parseCSV(text);
+
+  const monthly = aggregateByMonth(rows);
+  const negDatasets = aggregateNegAspectsByMonth(rows, monthly.months);
+  const quarterly = aggregateByQuarter(rows, monthly.months);
+
+  trendCache = { rows, monthly, negDatasets, quarterly };
+  return trendCache;
+}
+
+// Find month name with min/max NSS
+function findMinMaxNSS(monthly) {
+  let minMonth = null, maxMonth = null, minVal = Infinity, maxVal = -Infinity;
+  monthly.months.forEach(m => {
+    const v = monthly.data[m].nss;
+    if (v < minVal) { minVal = v; minMonth = m; }
+    if (v > maxVal) { maxVal = v; maxMonth = m; }
+  });
+  return { minMonth, maxMonth, minVal, maxVal };
+}
+
+// Compute NSS change Q4 vs Q1 (latest year) or overall trend
+function computeNssGrowth(monthly, quarterly) {
+  const qkeys = quarterly.sortedKeys;
+  if (qkeys.length < 2) return 0;
+  const firstQ = qkeys[0];
+  const lastQ = qkeys[qkeys.length - 1];
+  // Compute NSS for first quarter
+  const firstMonths = monthly.months.filter(m => {
+    const qk = `Q${Math.ceil(parseInt(m.split('-')[1])/3)} ${m.split('-')[0]}`;
+    return qk === firstQ;
+  });
+  const lastMonths = monthly.months.filter(m => {
+    const qk = `Q${Math.ceil(parseInt(m.split('-')[1])/3)} ${m.split('-')[0]}`;
+    return qk === lastQ;
+  });
+  let firstPos = 0, firstNeg = 0, firstTotal = 0;
+  firstMonths.forEach(m => { firstPos += monthly.data[m].positive; firstNeg += monthly.data[m].negative; firstTotal += monthly.data[m].total; });
+  let lastPos = 0, lastNeg = 0, lastTotal = 0;
+  lastMonths.forEach(m => { lastPos += monthly.data[m].positive; lastNeg += monthly.data[m].negative; lastTotal += monthly.data[m].total; });
+  const firstNSS = firstTotal > 0 ? (firstPos - firstNeg) / firstTotal * 100 : 0;
+  const lastNSS = lastTotal > 0 ? (lastPos - lastNeg) / lastTotal * 100 : 0;
+  return parseFloat((lastNSS - firstNSS).toFixed(1));
+}
+
+// ─── TREND INIT (REAL DATA) ────────────────────────────────────────────────────
+async function initTrend() {
+  const noteDiv = document.getElementById('trendNote');
+  const loadingDiv = document.getElementById('trendLoading');
+  const contentDiv = document.getElementById('trendContent');
+
+  // Show loading state
+  noteDiv.className = 'trend-note';
+  noteDiv.innerHTML = '⏳ <strong>Đang tải:</strong> Đang đọc và phân tích dữ liệu thực từ absa_output1.csv...';
+  loadingDiv.classList.add('active');
+  contentDiv.style.display = 'none';
+
+  let data;
+  try {
+    data = await loadTrendData();
+  } catch (err) {
+    noteDiv.className = 'trend-note error';
+    noteDiv.innerHTML = `❌ <strong>Lỗi:</strong> Không thể tải dữ liệu từ absa_output1.csv. ${err.message}`;
+    loadingDiv.classList.remove('active');
+    return;
+  }
+
+  const { monthly, negDatasets, quarterly, rows } = data;
+  const { months, data: mdata } = monthly;
+  const mm = findMinMaxNSS(monthly);
+  const nssGrowth = computeNssGrowth(monthly, quarterly);
+  const firstDate = months[0];
+  const lastDate = months[months.length - 1];
+
+  // ─── UPDATE KPI CARDS ──────────────────────────────────────────────────────
+  const kpiCards = document.querySelectorAll('#tab-trend .kpi-card .kpi-val');
+  const kpiLabels = document.querySelectorAll('#tab-trend .kpi-card .kpi-label');
+  if (kpiCards[0]) kpiCards[0].textContent = months.length;
+  if (kpiLabels[0]) kpiLabels[0].textContent = `Tháng phân tích (${firstDate.split('-')[0]}–${lastDate.split('-')[0]})`;
+  if (kpiCards[1]) { kpiCards[1].textContent = (nssGrowth >= 0 ? '+' : '') + nssGrowth + '%'; kpiCards[1].style.color = nssGrowth >= 0 ? 'var(--accent)' : 'var(--accent2)'; }
+  if (kpiLabels[1]) kpiLabels[1].textContent = `NSS tăng trưởng (${quarterly.sortedKeys[0]} → ${quarterly.sortedKeys[quarterly.sortedKeys.length-1]})`;
+  if (kpiCards[2]) kpiCards[2].textContent = formatMonth(mm.minMonth);
+  if (kpiLabels[2]) kpiLabels[2].textContent = `Điểm NSS thấp nhất (${mm.minVal}%)`;
+  if (kpiCards[3]) kpiCards[3].textContent = formatMonth(mm.maxMonth);
+  if (kpiLabels[3]) kpiLabels[3].textContent = `Điểm NSS cao nhất (${mm.maxVal}%)`;
+
+  // ─── UPDATE CHART TITLE ────────────────────────────────────────────────────
+  const nssTitle = document.getElementById('nssTrendTitle');
+  if (nssTitle) nssTitle.textContent = `NSS Trend – ${months.length} Tháng (${firstDate.split('-')[0]}–${lastDate.split('-')[0]})`;
+
+  // ─── UPDATE TREND NOTE ─────────────────────────────────────────────────────
+  noteDiv.className = 'trend-note success';
+  noteDiv.innerHTML = `✅ <strong>Dữ liệu thực:</strong> Trend được tính toán trực tiếp từ ${rows.length.toLocaleString()} mẫu đánh giá có timestamp (${firstDate.split('-')[0]}–${lastDate.split('-')[0]}).`;
+
+  // ─── HIDE LOADING, SHOW CONTENT ────────────────────────────────────────────
+  loadingDiv.classList.remove('active');
+  contentDiv.style.display = 'block';
+
+  // ─── CHART 1: NSS TREND ────────────────────────────────────────────────────
+  const monthLabels = months.map(formatMonth);
+  const nssData = months.map(m => mdata[m].nss);
+  new Chart('nssTrend', {
+    type: 'line',
+    data: {
+      labels: monthLabels,
+      datasets: [{
+        label: 'NSS (%)',
+        data: nssData,
+        borderColor: '#00d4aa',
+        backgroundColor: 'rgba(0,212,170,0.08)',
+        fill: true, tension: 0.4,
+        pointBackgroundColor: nssData.map(v => v < 50 ? '#ff6b6b' : v >= 65 ? '#00d4aa' : '#ffd166'),
+        pointRadius: nssData.length > 20 ? 3 : 6,
+        pointHoverRadius: 7,
+        borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` NSS: ${c.raw}%` } }
+      },
+      scales: {
+        y: { min: 30, max: 80, grid: { color: '#1e2d45' } },
+        x: { grid: { color: '#1e2d45' } }
+      }
+    }
+  });
+
+  // ─── CHART 2: SENTIMENT VOLUME ─────────────────────────────────────────────
+  const posData = months.map(m => mdata[m].positive);
+  const negData = months.map(m => mdata[m].negative);
+  const neuData = months.map(m => mdata[m].neutral);
+  new Chart('sentimentTrend', {
+    type: 'line',
+    data: {
+      labels: monthLabels,
+      datasets: [
+        { label: 'Positive', data: posData, borderColor: '#00d4aa', backgroundColor: 'rgba(0,212,170,0.1)', fill: true, tension: 0.4, borderWidth: 2 },
+        { label: 'Negative', data: negData, borderColor: '#ff6b6b', backgroundColor: 'rgba(255,107,107,0.1)', fill: true, tension: 0.4, borderWidth: 2 },
+        { label: 'Neutral', data: neuData, borderColor: '#ffd166', backgroundColor: 'rgba(255,209,102,0.06)', fill: true, tension: 0.4, borderWidth: 2 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        y: { grid: { color: '#1e2d45' }, beginAtZero: true },
+        x: { grid: { color: '#1e2d45' } }
+      }
+    }
+  });
+
+  // ─── CHART 3: NEGATIVE ASPECT TREND ────────────────────────────────────────
+  new Chart('negTrend', {
+    type: 'line',
+    data: {
+      labels: monthLabels,
+      datasets: negDatasets
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        y: { grid: { color: '#1e2d45' }, beginAtZero: true },
+        x: { grid: { color: '#1e2d45' } }
+      }
+    }
+  });
+
+  // ─── CHART 4: QUARTERLY TREND ──────────────────────────────────────────────
+  const qLabels = quarterly.sortedKeys;
+  const qData = qLabels.map(q => quarterly.data[q]);
+  const qColors = qLabels.map(q => {
+    const qNum = parseInt(q.charAt(1));
+    return qNum === 4 ? 'rgba(0,212,170,0.85)' : 'rgba(116,185,255,0.7)';
+  });
+  new Chart('quarterTrend', {
+    type: 'bar',
+    data: {
+      labels: qLabels,
+      datasets: [
+        { label: 'Số Review', data: qData, backgroundColor: qColors, borderRadius: 8, borderWidth: 0 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.raw.toLocaleString()} reviews` } }
+      },
+      scales: { y: { grid: { color: '#1e2d45' }, beginAtZero: true }, x: { grid: { display: false } } }
+    }
+  });
+}
+
+function initModels() {
+  new Chart('modelCompare', {
+    type: 'bar',
+    data: {
+      labels: ['Negative', 'Neutral', 'Positive'],
+      datasets: [
+        { label: 'TF-IDF + LogReg', data: [82.8, 74.6, 82.6], backgroundColor: 'rgba(116,185,255,0.7)', borderRadius: 6 },
+        { label: 'PhoBERT', data: [96.5, 94.2, 97.2], backgroundColor: 'rgba(0,212,170,0.7)', borderRadius: 6 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { y: { min: 60, max: 100, grid: { color: '#1e2d45' } }, x: { grid: { display: false } } }
+    }
+  });
+
+  new Chart('radarCompare', {
+    type: 'radar',
+    data: {
+      labels: ['Accuracy','Macro F1','Precision','Recall','F1-Neg','F1-Neu'],
+      datasets: [
+        {
+          label: 'TF-IDF', data: [88.7, 79.7, 83.3, 78.2, 82.8, 74.6],
+          borderColor: '#74b9ff', backgroundColor: 'rgba(116,185,255,0.1)',
+          pointBackgroundColor: '#74b9ff'
+        },
+        {
+          label: 'PhoBERT', data: [96.3, 96.0, 96.4, 95.7, 96.5, 94.2],
+          borderColor: '#00d4aa', backgroundColor: 'rgba(0,212,170,0.12)',
+          pointBackgroundColor: '#00d4aa'
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        r: {
+          min: 60, max: 100, ticks: { stepSize: 10, color: '#7a8ba0', backdropColor: 'transparent' },
+          grid: { color: '#1e2d45' }, pointLabels: { color: '#e8edf5', font: { size: 11 } },
+          angleLines: { color: '#1e2d45' }
+        }
+      }
+    }
+  });
+}
+
+function initInsights() {
+  // Priority matrix (scatter)
+  new Chart('priorityMatrix', {
+    type: 'scatter',
+    data: {
+      datasets: [
+        {
+          label: 'Packaging Upgrade',
+          data: [{ x: 3, y: 8.5 }],
+          backgroundColor: '#ff6b6b', pointRadius: 14, pointHoverRadius: 18
+        },
+        {
+          label: 'Size-Fit AI',
+          data: [{ x: 6, y: 7 }],
+          backgroundColor: '#ffd166', pointRadius: 14, pointHoverRadius: 18
+        },
+        {
+          label: 'CS Response SLA',
+          data: [{ x: 4, y: 7.5 }],
+          backgroundColor: '#74b9ff', pointRadius: 14, pointHoverRadius: 18
+        },
+        {
+          label: 'Tối ưu Sale Events',
+          data: [{ x: 5, y: 8 }],
+          backgroundColor: '#00d4aa', pointRadius: 14, pointHoverRadius: 18
+        },
+        {
+          label: 'Community Marketing',
+          data: [{ x: 7, y: 6 }],
+          backgroundColor: '#a29bfe', pointRadius: 14, pointHoverRadius: 18
+        },
+        {
+          label: 'AI Chatbot Size',
+          data: [{ x: 7.5, y: 7 }],
+          backgroundColor: '#fd79a8', pointRadius: 14, pointHoverRadius: 18
+        },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'right' }, tooltip: { callbacks: { label: c => ` ${c.dataset.label} | Effort: ${c.raw.x} · Impact: ${c.raw.y}` } } },
+      scales: {
+        x: { min: 0, max: 10, title: { display: true, text: '← Effort (thấp = dễ triển khai) →', color: '#7a8ba0' }, grid: { color: '#1e2d45' } },
+        y: { min: 0, max: 10, title: { display: true, text: '↑ Business Impact', color: '#7a8ba0' }, grid: { color: '#1e2d45' } }
+      }
+    }
+  });
+}
+
+function initRec() {
+  new Chart('impactForecast', {
+    type: 'bar',
+    data: {
+      labels: ['NSS Hiện tại', 'Sau Rec #1\n(Packaging)', 'Sau Rec #2\n(Size AI)', 'Sau Rec #3\n(CS Service)', 'NSS Mục tiêu'],
+      datasets: [{
+        label: 'NSS (%)',
+        data: [58.7, 63.5, 66.8, 70.2, 75],
+        backgroundColor: ['rgba(116,185,255,0.7)','rgba(255,209,102,0.7)','rgba(162,155,254,0.7)','rgba(0,212,170,0.7)','rgba(0,212,170,0.95)'],
+        borderRadius: 10, borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` NSS dự báo: ${c.raw}%` } }
+      },
+      scales: {
+        y: { min: 40, max: 80, grid: { color: '#1e2d45' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ─── INIT FIRST TAB ON LOAD ──────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  window.chartsInit = { overview: true };
+  initCharts('overview');
+});
+</script>
+</body>
+</html>
